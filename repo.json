@@ -1,19 +1,19 @@
 {
   "name": "喜马拉雅 插件仓库",
   "description": "Sollin 远程插件仓库，固定链接订阅，升级无需重新下载导入。",
-  "updatedAt": "2026-12-30T04:07:28.667000Z",
+  "updatedAt": "2026-12-30T14:10:00.000000Z",
   "plugins": [
     {
       "id": "sollin.demo.ximalaya_resolve",
       "name": "喜马拉雅",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "音频平台",
       "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，音频走 qimo 书源解析。",
       "author": "Sollin Plugin Demo",
-      "sha256": "8fdf65308fc2b794e2029fa21e61277b31ef4a871fdd8cdf3a983bb7bacc4c26",
+      "sha256": "14e1ab558fb7ac346af0e2dc5d539a80beec0fdaaaad071e5716c53dad7d533b",
       "minApiVersion": 2,
       "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/ximalaya-resolve.slp",
-      "changelog": "1.0.0：独立解析修复版插件。章节 ID 多候选还原（pluginExtra 往返丢失时从 songId/track.songId/track.id 等兜底）；取消判断异常安全兜底，旧客户端缺 runtime 不再导致解析 reject；直链字段兼容 content/url/main_url/play_url/src/urls。"
+      "changelog": "1.0.1：修复分段续接重复。queueContinuation.sessionId 改为整条链恒定（xm.seg:<专辑id>），此前按段号递增会让宿主把新批当成另一条会话、不更新续接参数，同一段被反复追加进队列（队列顶到 200 后播放列表里全是上一段）；末段不再挂续接，尊重上游 hasMore=false（末页满 50 集不再误判）；多请求到的空批次改为返回 null 而不是空 playTracks；续接动作跳过 ensureRealData 全量刷新，专辑详情加 10 分钟缓存，避免 15 秒动作预算被吃光。"
     }
   ]
 }
