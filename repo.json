@@ -1,19 +1,19 @@
 {
   "name": "喜马拉雅 插件仓库",
   "description": "Sollin 远程插件仓库，固定链接订阅，升级无需重新下载导入。",
-  "updatedAt": "2026-12-30T14:55:00.000000Z",
+  "updatedAt": "2026-12-30T15:20:00.000000Z",
   "plugins": [
     {
       "id": "sollin.demo.ximalaya_resolve",
       "name": "喜马拉雅",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "音频平台",
       "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，音频走 qimo 书源解析。",
       "author": "Sollin Plugin Demo",
-      "sha256": "cfdfecd625a15558932d062e6e27f15f4410f43520daaba554ab69f7f8adc42f",
+      "sha256": "71d93a96d4ef4e8803495727de2cf8f06398a4a1775d5110676fa4a08179b0d0",
       "minApiVersion": 2,
       "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/ximalaya-resolve.slp",
-      "changelog": "1.0.2：修掉分段续接「同一段反复追加」。实测宿主的 queueContinuation 只认第一次拿到的 payload，之后每批都复用同一个 num（本轮是 num=12），所以 1.0.1 里换回恒定 sessionId 也没用——600 集播完后又追加了一次 551–600。新版在插件内按专辑维护「已发到第几段」的游标：宿主复用旧 payload 时按游标 +1 推进（551 → 601 → 651…），宿主正确推进 payload 时照 payload 走，用户重新点播/继续收听会重置游标，不会跳号；末段之后仍返回 null 停止续接。续接动作会打一行「宿主传入第 X 段，实际取第 Y 段，共 N 集」方便核对。"
+      "changelog": "1.0.3：修复「继续收听回到那一集却从头播放」。之前只在第一次播放状态回调里 seek 一次，而那一刻 positionMs 恒为 0、音频直链还在解析，播放器会把这次 seek 丢弃，于是一直从 0 播；现在改为读 player.getState 后反复补偿 seek（最多 12 次 / 45 秒），位置落到位才收手，并在日志里打出「起播定位：第 N 次 seek 到 Xms」「起播定位结束：已定位到 Xms」。同时加防回退：同一集里位置突然变小（典型的 seek 未生效从 0 重播）不再覆盖已保存的进度，避免续听位置被永久冲掉。1.0.2 的续接游标修复保留。"
     }
   ]
 }
