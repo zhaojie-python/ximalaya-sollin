@@ -1,0 +1,19 @@
+{
+  "name": "喜马拉雅 插件仓库",
+  "description": "Sollin 远程插件仓库，固定链接订阅，升级无需重新下载导入。",
+  "updatedAt": "2026-12-30T03:31:09.602000Z",
+  "plugins": [
+    {
+      "id": "sollin.demo.ximalaya_ui",
+      "name": "喜马拉雅",
+      "version": "1.7.41",
+      "category": "音频平台",
+      "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，续播起播主动定位到上次收听位置，音频走 qimo 书源解析。",
+      "author": "Sollin Plugin Demo",
+      "sha256": "3fba5472e13560b58a3856055fb48da37f49cf56d661a44f59c5003701c95421",
+      "minApiVersion": 2,
+      "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/tingjie-ximalaya.slp",
+      "changelog": "1.7.41：章节 ID 多候选还原（pluginExtra 丢失时多字段兜底）、取消判断与网络异常安全兜底、直链字段兼容；续播曲目就绪后主动 player.seek 回到上次收听位置，结束/近片尾清理半成品进度，低位置不覆盖已有进度。"
+    }
+  ]
+}
