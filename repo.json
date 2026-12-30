@@ -1,19 +1,19 @@
 {
   "name": "喜马拉雅 插件仓库",
   "description": "Sollin 远程插件仓库，固定链接订阅，升级无需重新下载导入。",
-  "updatedAt": "2026-12-30T14:10:00.000000Z",
+  "updatedAt": "2026-12-30T14:55:00.000000Z",
   "plugins": [
     {
       "id": "sollin.demo.ximalaya_resolve",
       "name": "喜马拉雅",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "音频平台",
       "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，音频走 qimo 书源解析。",
       "author": "Sollin Plugin Demo",
-      "sha256": "14e1ab558fb7ac346af0e2dc5d539a80beec0fdaaaad071e5716c53dad7d533b",
+      "sha256": "cfdfecd625a15558932d062e6e27f15f4410f43520daaba554ab69f7f8adc42f",
       "minApiVersion": 2,
       "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/ximalaya-resolve.slp",
-      "changelog": "1.0.1：修复分段续接重复。queueContinuation.sessionId 改为整条链恒定（xm.seg:<专辑id>），此前按段号递增会让宿主把新批当成另一条会话、不更新续接参数，同一段被反复追加进队列（队列顶到 200 后播放列表里全是上一段）；末段不再挂续接，尊重上游 hasMore=false（末页满 50 集不再误判）；多请求到的空批次改为返回 null 而不是空 playTracks；续接动作跳过 ensureRealData 全量刷新，专辑详情加 10 分钟缓存，避免 15 秒动作预算被吃光。"
+      "changelog": "1.0.2：修掉分段续接「同一段反复追加」。实测宿主的 queueContinuation 只认第一次拿到的 payload，之后每批都复用同一个 num（本轮是 num=12），所以 1.0.1 里换回恒定 sessionId 也没用——600 集播完后又追加了一次 551–600。新版在插件内按专辑维护「已发到第几段」的游标：宿主复用旧 payload 时按游标 +1 推进（551 → 601 → 651…），宿主正确推进 payload 时照 payload 走，用户重新点播/继续收听会重置游标，不会跳号；末段之后仍返回 null 停止续接。续接动作会打一行「宿主传入第 X 段，实际取第 Y 段，共 N 集」方便核对。"
     }
   ]
 }
