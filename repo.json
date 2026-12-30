@@ -1,19 +1,19 @@
 {
   "name": "喜马拉雅 插件仓库",
   "description": "Sollin 远程插件仓库，固定链接订阅，升级无需重新下载导入。",
-  "updatedAt": "2026-12-30T03:51:28.658000Z",
+  "updatedAt": "2026-12-30T04:07:28.667000Z",
   "plugins": [
     {
-      "id": "sollin.demo.ximalaya_ui",
+      "id": "sollin.demo.ximalaya_resolve",
       "name": "喜马拉雅",
-      "version": "1.7.43",
+      "version": "1.0.0",
       "category": "音频平台",
-      "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，续播起播主动定位，音频走 qimo 书源解析。",
+      "description": "仿喜马拉雅移动端界面：真实搜索/分类/榜单/热搜、50 集分段节目列表、真实登录；章节 ID 多候选还原与解析兜底，音频走 qimo 书源解析。",
       "author": "Sollin Plugin Demo",
-      "sha256": "fae0f9840bdcaf6345cf294c74122a5ffcdcb8c7483a0d35331e448e5533e348",
+      "sha256": "8fdf65308fc2b794e2029fa21e61277b31ef4a871fdd8cdf3a983bb7bacc4c26",
       "minApiVersion": 2,
-      "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/tingjie-ximalaya.slp",
-      "changelog": "1.7.43：章节 ID 多候选还原（pluginExtra 往返丢失时从 songId/track.songId/track.id 等兜底）；取消判断异常安全兜底，旧客户端缺 runtime 不再导致解析 reject；直链字段兼容 content/url/main_url/play_url/src/urls。"
+      "slpUrl": "https://raw.githubusercontent.com/zhaojie-python/ximalaya-sollin/main/ximalaya-resolve.slp",
+      "changelog": "1.0.0：独立解析修复版插件。章节 ID 多候选还原（pluginExtra 往返丢失时从 songId/track.songId/track.id 等兜底）；取消判断异常安全兜底，旧客户端缺 runtime 不再导致解析 reject；直链字段兼容 content/url/main_url/play_url/src/urls。"
     }
   ]
 }
